@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Local database and data files
+data/
+*.db
+
+# Build and test output
+dist/
+coverage/
+
+# Environment and editor settings
+.env
+.vscode/
+.idea/
+*.log
