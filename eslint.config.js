@@ -10,4 +10,9 @@ export default tseslint.config(
     files: ['**/*.{ts,js}'],
     languageOptions: { globals: globals.node },
   },
+  {
+    // dependency-cruiser reads its configuration as a CommonJS module
+    files: ['**/*.cjs'],
+    languageOptions: { sourceType: 'commonjs', globals: { ...globals.node, ...globals.commonjs } },
+  },
 );
