@@ -27,8 +27,7 @@ export class SqliteBudgetRepository implements BudgetRepository {
 
   async findByCategory(category: Category): Promise<Budget | null> {
     const row = this.db.prepare('SELECT * FROM budgets WHERE category = ?').get(category) as
-      | BudgetRow
-      | undefined;
+      BudgetRow | undefined;
     return row ? Budget.restore(row.category as Category, row.amount_cents) : null;
   }
 
